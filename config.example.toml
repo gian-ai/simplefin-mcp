@@ -1,0 +1,31 @@
+# ~/.config/simplefin-mcp/config.toml   (every key is optional; defaults shown)
+
+# File holding the SimpleFIN Access URL (written by `simplefin-mcp claim`, mode 600).
+# access_url_file = "~/.config/simplefin-mcp/access_url"
+
+# Cache + request bookkeeping (mode 600). Contains balances: keep it private.
+# state_dir = "~/.local/state/simplefin-mcp"
+
+# Reuse a successful response for this long before asking the Bridge again.
+cache_ttl_minutes = 360            # 6h -> about 4 requests/day in normal use
+
+# Flag an account when its balance-date is older than this.
+stale_after_hours = 36
+
+# Hard ceiling on requests per rolling 24h. SimpleFIN Bridge expects <= 24/day
+# and disables tokens that keep exceeding it; stay well below.
+max_requests_per_day = 12
+
+# Even healthcheck(refresh=true) waits this long after the previous request (also the back-off after a failure).
+min_refresh_interval_minutes = 30
+
+request_timeout_seconds = 60
+
+# --- HTTP transport (serve --transport http) ---
+http_host = "127.0.0.1"
+http_port = 8790
+http_path = "/mcp"
+# Bearer token file (24+ characters). Required once the server is reachable from the network.
+# http_token_file = "~/.config/simplefin-mcp/token"
+# Public names a reverse proxy forwards (loopback is always accepted). Turns on DNS-rebinding protection.
+http_allowed_hosts = []            # e.g. ["mcp.example.com"]

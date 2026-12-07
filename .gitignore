@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.pytest_cache/
+
+# Secrets and local state: never commit these
+access_url
+*.access_url
+env
+*.env
+token
+accounts-cache.json
+
+# Personal notes and deployment files; this repo is public
+*.private.md
+/deploy/

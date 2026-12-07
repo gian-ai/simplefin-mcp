@@ -1,0 +1,31 @@
+[project]
+name = "simplefin-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for SimpleFIN Bridge balances, with per-connection health checks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3,<3",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+simplefin-mcp = "simplefin_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
